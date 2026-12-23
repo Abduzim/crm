@@ -1,8 +1,11 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { Module } from '@nestjs/common';
 import { SwaggerModule } from '@nestjs/swagger';
-import { config } from './common/config/swagger';
+import { config } from './common/config/swagger.js';
 import { ValidationPipe } from '@nestjs/common';
+
+@Module({})
+export class AppModule {}
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

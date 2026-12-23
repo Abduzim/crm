@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { CentersModule } from './modules/centers/centers.module.js';
 import { CreatorsModule } from './modules/creators/creators.module.js';
 import { SeederModule } from './core/seed/seeder.module.js';
+import { BranchesModule } from './modules/branches/branches.module.js';
 
 @Module({
   imports: [
@@ -17,7 +18,8 @@ import { SeederModule } from './core/seed/seeder.module.js';
     CreatorsModule,
     AuthModule,
     RedisModule,
-    SeederModule
+    SeederModule,
+    BranchesModule
   ],
 })
 export class AppModule {}

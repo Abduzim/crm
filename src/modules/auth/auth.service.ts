@@ -1,5 +1,4 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { SendOtpDto } from './dto/send-otp.dto';
 import { EmailService } from 'src/common/email/email.service';
 import { RedisService } from 'src/common/redis/redis.service';
 import { LoginDto } from './dto/login.dto';
