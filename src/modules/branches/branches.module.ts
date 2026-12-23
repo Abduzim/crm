@@ -4,6 +4,6 @@ import { BranchesService } from './branches.service.js';
 
 @Module({
   controllers: [BranchesController],
-  providers: [BranchesService]
+  providers: [BranchesService],
 })
 export class BranchesModule {}

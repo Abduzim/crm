@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { CentersService } from './centers.service';
-import { CreateCenterDto } from './dto/create.center.dto';
+import { CentersService } from './centers.service.js';
+import { CreateCenterDto } from './dto/create.center.dto.js';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { AuthGuard } from 'src/common/guards/auth-guard';
-import { RoleGuard } from 'src/common/guards/role-guard';
-import { RolesGuard } from 'src/common/decorators/roles';
-import { Roles } from 'generated/prisma/enums';
+import { AuthGuard } from '../../common/guards/auth-guard.js';
+import { RoleGuard } from '../../common/guards/role-guard.js';
+import { RolesGuard } from '../../common/decorators/roles.js';
+import { Roles } from '../../generated/prisma/enums.js';
 
 @ApiBearerAuth()
 @Controller('centers')
@@ -19,7 +19,7 @@ export class CentersController {
     @RolesGuard(Roles.superadmin)
     @Get("all")
     getAllCenter(){
-    
+        return this.centerService.getAllCenter()
     }
 
     @ApiOperation({

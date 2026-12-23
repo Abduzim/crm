@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Req, UseGuards } from '@nestjs/common';
-import { BranchesService } from './branches.service';
-import { CreateBranchDto } from './dto/create.dto';
+import { BranchesService } from './branches.service.js';
+import { CreateBranchDto } from './dto/create.dto.js';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { RolesGuard } from 'src/common/decorators/roles';
-import { Roles } from 'generated/prisma/enums';
-import { AuthGuard } from 'src/common/guards/auth-guard';
-import { RoleGuard } from 'src/common/guards/role-guard';
+import { RolesGuard } from '../../common/decorators/roles.js';
+import { Roles } from '../../generated/prisma/enums.js';
+import { AuthGuard } from '../../common/guards/auth-guard.js';
+import { RoleGuard } from '../../common/guards/role-guard.js';
 import type { Request } from 'express';
 
 @ApiBearerAuth()
@@ -20,7 +20,7 @@ export class BranchesController {
     @RolesGuard(Roles.creator, Roles.admin)
     @Get("my")
     getMyBranches(@Req() req : Request){
-        return this.branchService.getMyBranches(req["user"])
+        return this.branchService.getMyBranches((req as any).user)
     }
 
     @ApiOperation({
@@ -33,6 +33,6 @@ export class BranchesController {
         @Body() payload: CreateBranchDto,
         @Req() req: Request
     ){
-        return this.branchService.createBranch(payload, req["user"])
+        return this.branchService.createBranch(payload, (req as any).user)
     }
 }

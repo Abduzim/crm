@@ -1,6 +1,6 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { PrismaService } from 'src/core/database/prisma.service';
-import { CreateBranchDto } from './dto/create.dto';
+import { PrismaService } from '../../core/database/prisma.service.js';
+import { CreateBranchDto } from './dto/create.dto.js';
 
 @Injectable()
 export class BranchesService {
@@ -38,7 +38,7 @@ export class BranchesService {
             data: {
                 name:payload.name,
                 phone:payload.phone,
-                addres:payload.addres,
+                address:payload.addres,
                 center_id: user.center_id
             }
         })

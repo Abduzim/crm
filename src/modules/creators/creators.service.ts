@@ -11,6 +11,15 @@ export class CreatorsService {
     private redisService: RedisService,
   ) {}
 
+  async getAllCreators() {
+    const creators = await this.prisma.creator.findMany({
+      select: { id: true, fullname: true, phone: true, email: true, created_at: true },
+      orderBy: { created_at: 'desc' },
+    });
+
+    return { success: true, data: creators };
+  }
+
   async createCreator(payload: CreateCreatorDto) {
     const existOtp = await this.redisService.get(payload.email);
 

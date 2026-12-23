@@ -14,7 +14,4 @@ export class CreateBranchDto {
     @ApiProperty()
     @IsString()
     addres!: string
-
-    @ApiProperty()
-    center_id!: number
 }

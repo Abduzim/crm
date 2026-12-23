@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -58,7 +58,7 @@ model Branch {
   id         Int      @id @default(autoincrement())
   name       String   @unique
   phone      String   @unique
-  address    String
+  address    String @map("addres")
   center_id  Int
   status     Status   @default(active)
   created_at DateTime @default(now())

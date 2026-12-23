@@ -1,11 +1,11 @@
 import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
-import { CreatorsService } from './creators.service';
-import { CreateCreatorDto } from './dto/create.creator.dto';
+import { CreatorsService } from './creators.service.js';
+import { CreateCreatorDto } from './dto/create.creator.dto.js';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
-import { Roles } from 'generated/prisma/enums';
-import { AuthGuard } from 'src/common/guards/auth-guard';
-import { RoleGuard } from 'src/common/guards/role-guard';
-import { RolesGuard } from 'src/common/decorators/roles';
+import { Roles } from '../../generated/prisma/enums.js';
+import { AuthGuard } from '../../common/guards/auth-guard.js';
+import { RoleGuard } from '../../common/guards/role-guard.js';
+import { RolesGuard } from '../../common/decorators/roles.js';
 
 @ApiBearerAuth()
 @Controller('creators')

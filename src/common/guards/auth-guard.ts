@@ -1,6 +1,5 @@
 import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import type { Request, Response, NextFunction } from "express"
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -18,7 +17,7 @@ export class AuthGuard implements CanActivate {
 
             token = token.split(" ")[1]
 
-            let user = this.jwtService.verify(token, { secret: process.env.SECRET_KEY })
+            let user = this.jwtService.verify(token, { secret: process.env.JWT_SECRET })
             req.user = user
             return true
         } catch (error) {

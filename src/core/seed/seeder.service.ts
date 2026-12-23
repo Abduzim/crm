@@ -1,5 +1,5 @@
 import { Injectable, Logger, OnModuleInit } from "@nestjs/common";
-import { PrismaService } from "../database/prisma.service";
+import { PrismaService } from "../database/prisma.service.js";
 import argon from "argon2"
 
 @Injectable()
@@ -25,7 +25,7 @@ export class SeederService implements OnModuleInit {
                 data: {
                     name: "Demo branch",
                     phone: "+998900000000",
-                    addres: "demo street",
+                    address: "demo street",
                     center_id: center.id
                 }
             })
@@ -42,11 +42,11 @@ export class SeederService implements OnModuleInit {
                     fullname: "Abduxoshim",
                     phone: "+998975661099",
                     email: "abdukhoshim99@gmail.com",
-                    branch_id: branch.id,   // videoda: 1 yoki branch.id (aniq ko'rinmadi)
+                    branch_id: branch.id,
                     birth_date: new Date("2003-10-23"),
                     role: "superadmin",
                     gender: "male",
-                    password: await argon.hash("Benazir99!")
+                    password: await argon.hash(process.env.SUPERADMIN_PASSWORD!)
                 }
             })
             Logger.log("Superadmin created!")
