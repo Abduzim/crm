@@ -1,29 +1,20 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { PrismaService } from '../../core/database/prisma.service.js';
-import { CreateCenterDto } from './dto/create.center.dto.js';
+import { PrismaService } from 'src/core/database/prisma.service';
+import { CreateCenterDto } from './dto/create.center.dto';
 
 @Injectable()
 export class CentersService {
-  constructor(private prisma: PrismaService) {}
+    constructor(private prisma : PrismaService){}
 
-  async createCenter(payload: CreateCenterDto) {
-    const existCenter = await this.prisma.center.findFirst({
-      where: {
-        name: payload.name,
-      },
-    });
+    async getAllCenter(){
+        let centers = await this.prisma.center.findMany()
 
-    if (existCenter) {
-      throw new ConflictException('Center name already exist');
+        return {
+            success : true,
+            data : centers
+        }
     }
 
-    await this.prisma.center.create({
-      data: payload,
-    });
-
-    return {
-      success: true,
-      message: 'Center created!',
-    };
-  }
+    async createCenter(payload : CreateCenterDto){
+    }
 }

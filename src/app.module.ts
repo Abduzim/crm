@@ -6,6 +6,7 @@ import { PrismaModule } from './core/database/prisma.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CentersModule } from './modules/centers/centers.module.js';
 import { CreatorsModule } from './modules/creators/creators.module.js';
+import { SeederModule } from './core/seed/seeder.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { CreatorsModule } from './modules/creators/creators.module.js';
     CreatorsModule,
     AuthModule,
     RedisModule,
+    SeederModule
   ],
 })
 export class AppModule {}

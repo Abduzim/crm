@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -27,11 +27,11 @@ enum Gender {
 }
 
 model Center {
-  id         Int       @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   name       String
-  status     Status    @default(active)
-  created_at DateTime  @default(now())
-  updated_at DateTime  @updatedAt
+  status     Status   @default(active)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
   creators   Creator[]
   branches   Branch[]
 
@@ -58,7 +58,7 @@ model Branch {
   id         Int      @id @default(autoincrement())
   name       String   @unique
   phone      String   @unique
-  addres     String
+  address    String
   center_id  Int
   status     Status   @default(active)
   created_at DateTime @default(now())
@@ -86,6 +86,5 @@ model User {
   updated_at DateTime @updatedAt
 
   branch Branch @relation(fields: [branch_id], references: [id])
-
   @@map("users")
 }
